@@ -78,7 +78,6 @@ const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph 
   </head>
   <body>
     <a class="skip" href="#main">{t.nav.skip}</a>
-    {isPreview && <aside class="draftbar">{t.common.draft}</aside>}
     <Header lang={lang} paths={paths} current={current} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer lang={lang} paths={paths} />
@@ -90,7 +89,6 @@ const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph 
 </html>
 <style>
   main:focus { outline: none; }
-  .draftbar { max-width: none; padding: 0.5rem var(--gutter); background: #fff; color: #5c3b00; border-bottom: 3px dashed #b07800; font-size: 0.9375rem; font-weight: 600; text-align: center; }
   .quickbar { display: none; }
   @media (max-width: 47.99rem) {
     body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }

@@ -10,7 +10,7 @@ export const en = {
     privacy: { title: 'Website Privacy | LifeSpring Research', description: 'What this website does and does not collect, and how to contact LifeSpring Research about your information.' },
   },
   nav: { studies: 'Studies', immigration: 'Immigration exam', sponsors: 'For sponsors', team: 'Team', faq: 'FAQ', contact: 'Contact', home: 'Home', menu: 'Menu', close: 'Close', main: 'Main', skip: 'Skip to content', other: 'Español', switchLabel: 'Cambiar a español' },
-  common: { call: 'Call', whatsapp: 'WhatsApp', email: 'Email', directions: 'Get directions', hoursLabel: 'Office hours', hours: 'Monday to Friday, 8:30 a.m. to 4:30 p.m.', newTab: 'opens in a new tab', draft: 'Preview build. Study wording and the privacy notice still need approval.', breadcrumb: 'Breadcrumb', privacy: 'Privacy', follow: 'Follow us', quick: 'Quick contact' },
+  common: { call: 'Call', whatsapp: 'WhatsApp', email: 'Email', directions: 'Get directions', hoursLabel: 'Office hours', hours: 'Monday to Friday, 8:30 a.m. to 4:30 p.m.', newTab: 'opens in a new tab', breadcrumb: 'Breadcrumb', privacy: 'Privacy', follow: 'Follow us', quick: 'Quick contact' },
   home: {
     h1: 'Clinical trials and immigration medical exams in Miami',
     lead: 'Take part in medical research at no cost to you, or complete the medical exam for your immigration case. We speak English and Spanish.',

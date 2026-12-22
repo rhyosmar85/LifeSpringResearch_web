@@ -7,7 +7,7 @@ npm ci
 npm run dev          # local server
 npm run sync         # refresh studies from ClinicalTrials.gov
 npm run check        # type check
-npm run build        # preview build: shows draft banner, blocks search engines
+npm run build        # preview build: blocks search engines
 npm run build:production
 ```
 

@@ -12,7 +12,7 @@ export const es: Copy = {
     privacy: { title: 'Privacidad del sitio web | LifeSpring Research', description: 'Qué información recopila y qué no recopila este sitio web, y cómo comunicarse con LifeSpring Research sobre sus datos.' },
   },
   nav: { studies: 'Estudios', immigration: 'Examen de inmigración', sponsors: 'Patrocinadores', team: 'Equipo', faq: 'Preguntas', contact: 'Contacto', home: 'Inicio', menu: 'Menú', close: 'Cerrar', main: 'Principal', skip: 'Ir al contenido', other: 'English', switchLabel: 'Switch to English' },
-  common: { call: 'Llamar', whatsapp: 'WhatsApp', email: 'Correo', directions: 'Cómo llegar', hoursLabel: 'Horario de oficina', hours: 'Lunes a viernes, de 8:30 a. m. a 4:30 p. m.', newTab: 'se abre en una pestaña nueva', draft: 'Versión preliminar. Falta aprobar los textos de los estudios y el aviso de privacidad.', breadcrumb: 'Ruta de navegación', privacy: 'Privacidad', follow: 'Síganos', quick: 'Contacto rápido' },
+  common: { call: 'Llamar', whatsapp: 'WhatsApp', email: 'Correo', directions: 'Cómo llegar', hoursLabel: 'Horario de oficina', hours: 'Lunes a viernes, de 8:30 a. m. a 4:30 p. m.', newTab: 'se abre en una pestaña nueva', breadcrumb: 'Ruta de navegación', privacy: 'Privacidad', follow: 'Síganos', quick: 'Contacto rápido' },
   home: {
     h1: 'Estudios clínicos y exámenes médicos de inmigración en Miami',
     lead: 'Participe en investigación médica sin costo para usted o complete el examen médico de su caso migratorio. Hablamos español e inglés.',
