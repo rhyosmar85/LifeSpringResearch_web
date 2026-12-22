@@ -1,6 +1,6 @@
 # LifeSpring Research website
 
-Bilingual (English / Spanish) static site built with Astro, for Azure Static Web Apps.
+Bilingual (English / Spanish) static site built with Astro, hosted on GitHub Pages.
 
 ```bash
 npm ci
@@ -12,6 +12,15 @@ npm run build:production
 ```
 
 Behind an HTTP proxy, run the sync with `NODE_USE_ENV_PROXY=1`.
+
+## Hosting
+
+One-time setup: repository **Settings > Pages > Source: GitHub Actions**. Every push to `main` and a daily
+schedule then sync the studies and publish. For the company domain, add it under **Settings > Pages >
+Custom domain**, point DNS to GitHub, turn on **Enforce HTTPS** and run the workflow again.
+
+GitHub Pages cannot send custom response headers. The content security policy is a `<meta>` tag, which
+cannot block framing, and old Wix addresses redirect with a meta refresh instead of a 301.
 
 ## Where to edit
 
@@ -38,7 +47,7 @@ the entry by hand if you close enrollment first.
 - [ ] Confirm phone numbers, hours, team names and titles, and the FAQ answers
 - [ ] Native Spanish review
 - [ ] Confirm each person agrees to their photo being in the new site and repository
-- [ ] Set the secret `AZURE_STATIC_WEB_APPS_API_TOKEN` and the variable `SITE_STAGE=production`
+- [ ] Set the repository variable `SITE_STAGE=production`
 - [ ] Switch DNS without changing the email (MX) records, then submit the sitemap in Search Console
 
 GitHub disables scheduled workflows in a public repository after 60 days without activity.

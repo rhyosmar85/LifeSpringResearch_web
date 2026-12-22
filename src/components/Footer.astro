@@ -1,7 +1,7 @@
 ---
 import { company, type Lang } from '../data/site';
 import { copy } from '../i18n';
-import { href, type PageKey } from '../i18n/routes';
+import { href, withBase, type PageKey } from '../i18n/routes';
 interface Props { lang: Lang; paths: Record<Lang, string> }
 const { lang, paths } = Astro.props;
 const t = copy[lang];
@@ -25,7 +25,7 @@ const label = (k: PageKey) => (k === 'privacy' ? t.common.privacy : t.nav[k as '
     </ul>
     <ul class="links">
       {keys.map((k) => <li><a href={href(k, lang)}>{label(k)}</a></li>)}
-      <li><a href={paths[other]} lang={other} hreflang={other}>{t.nav.other}</a></li>
+      <li><a href={withBase(paths[other])} lang={other} hreflang={other}>{t.nav.other}</a></li>
     </ul>
   </div>
   <p class="wrap legal">© {new Date().getFullYear()} {company.name}. {t.contact.emergency}</p>

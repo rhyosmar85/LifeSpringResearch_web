@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { copy } from '../i18n';
-import { allRoutes, href } from '../i18n/routes';
+import { allRoutes, pages, withBase } from '../i18n/routes';
 import { company, openStudies, type Lang } from '../data/site';
 import Home from '../views/Home.astro';
 import Studies from '../views/Studies.astro';
@@ -14,21 +14,20 @@ import Contact from '../views/Contact.astro';
 import Privacy from '../views/Privacy.astro';
 
 export const getStaticPaths = () =>
-  allRoutes().map((r) => ({ params: { path: r.paths[r.lang].slice(1) || undefined }, props: r }));
+  allRoutes().map((r) => ({ params: { path: r.paths[r.lang].replace(/^\/|\/$/g, '') || undefined }, props: r }));
 
 const { key, lang, paths, nct } = Astro.props as ReturnType<typeof allRoutes>[number];
 const t = copy[lang as Lang];
 const study = openStudies.find((s) => s.nct === nct);
-const site = Astro.site!.origin;
-const clinic = { '@id': `${site}#clinic` };
+const clinic = { '@id': `${new URL(withBase('/'), Astro.site)}#clinic` };
 
 const meta = study
   ? { title: study[lang].seoTitle, description: study[lang].seoDescription }
   : t.meta[key as keyof typeof t.meta];
 
 const crumbs = key === 'home' ? [] : [
-  { name: t.nav.home, path: href('home', lang) },
-  ...(study ? [{ name: t.nav.studies, path: href('studies', lang) }] : []),
+  { name: t.nav.home, path: pages.home[lang as Lang] },
+  ...(study ? [{ name: t.nav.studies, path: pages.studies[lang as Lang] }] : []),
   { name: study ? study[lang].name : key === 'privacy' ? t.common.privacy : t.nav[key as 'faq'], path: paths[lang] },
 ];
 

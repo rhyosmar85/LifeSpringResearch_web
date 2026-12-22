@@ -6,6 +6,7 @@ import textFont from '@fontsource-variable/red-hat-text/files/red-hat-text-latin
 import '../styles/global.css';
 import { company, isPreview, type Lang } from '../data/site';
 import { copy, whatsapp } from '../i18n';
+import { withBase } from '../i18n/routes';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
@@ -16,7 +17,9 @@ interface Props {
 }
 const { lang, title, description, paths, schema = [], crumbs = [], noindex = false, current, message } = Astro.props;
 const t = copy[lang];
-const abs = (p: string) => new URL(p, Astro.site).href.replace(/(?<=\.com)\/$/, '');
+const abs = (p: string) => new URL(withBase(p), Astro.site).href;
+// GitHub Pages cannot send response headers, so the policy travels in the page. Dev needs inline scripts.
+const csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests";
 const canonical = abs(paths[lang]);
 const hidden = noindex || isPreview;
 const orgId = `${abs('/')}#clinic`;
@@ -40,6 +43,8 @@ const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph 
 <html lang={lang === 'en' ? 'en-US' : 'es-US'}>
   <head>
     <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -63,12 +68,12 @@ const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph 
     <meta name="theme-color" content="#05343b" />
     <meta name="geo.region" content="US-FL" />
     <meta name="geo.placename" content="Miami" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href={withBase('/favicon.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <script is:inline type="application/ld+json" set:html={json} />
   </head>
   <body>

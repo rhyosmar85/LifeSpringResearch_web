@@ -1,7 +1,7 @@
 ---
 import { company, type Lang } from '../data/site';
 import { copy } from '../i18n';
-import { href, type PageKey } from '../i18n/routes';
+import { href, withBase, type PageKey } from '../i18n/routes';
 import Icon from './Icon.astro';
 interface Props { lang: Lang; paths: Record<Lang, string>; current?: string }
 const { lang, paths, current } = Astro.props;
@@ -12,25 +12,25 @@ const label = (k: PageKey) => t.nav[k as 'studies'];
 ---
 <header class="dark">
   <div class="wrap bar">
-    <a class="brand" href={href('home', lang)} aria-label={`${company.short}, ${t.nav.home}`}><img src="/brand/mark.png" alt="" width="44" height="44" /><b>LifeSpring <span>Research</span></b></a>
+    <a class="brand" href={href('home', lang)} aria-label={`${company.short}, ${t.nav.home}`}><img src={withBase('/brand/mark.png')} alt="" width="44" height="44" /><b>LifeSpring <span>Research</span></b></a>
     <nav class="desk" aria-label={t.nav.main}>
       <ul>{keys.map((k) => <li><a href={href(k, lang)} aria-current={current === k ? 'page' : undefined}>{label(k)}</a></li>)}</ul>
     </nav>
     <div class="lang" role="group" aria-label="Language / Idioma">
       {(['en', 'es'] as const).map((l) => l === lang
         ? <span aria-current="true"><abbr title={l === 'en' ? 'English' : 'Español'}>{l.toUpperCase()}</abbr></span>
-        : <a href={paths[other]} lang={other} hreflang={other} aria-label={t.nav.switchLabel}>{l.toUpperCase()}</a>)}
+        : <a href={withBase(paths[other])} lang={other} hreflang={other} aria-label={t.nav.switchLabel}>{l.toUpperCase()}</a>)}
     </div>
     <button class="burger" type="button" popovertarget="menu" aria-label={t.nav.menu}><Icon name="menu" /></button>
   </div>
   <div id="menu" class="dark" popover>
     <div class="menu-top">
-      <span class="brand"><img src="/brand/mark.png" alt="" width="44" height="44" /><b>LifeSpring <span>Research</span></b></span>
+      <span class="brand"><img src={withBase('/brand/mark.png')} alt="" width="44" height="44" /><b>LifeSpring <span>Research</span></b></span>
       <button class="burger" type="button" popovertarget="menu" popovertargetaction="hide" aria-label={t.nav.close}><Icon name="close" /></button>
     </div>
     <nav aria-label={t.nav.menu}>
       <ul>{keys.map((k) => <li><a href={href(k, lang)} aria-current={current === k ? 'page' : undefined}>{label(k)}</a></li>)}
-        <li><a href={paths[other]} lang={other} hreflang={other}>{t.nav.other}</a></li></ul>
+        <li><a href={withBase(paths[other])} lang={other} hreflang={other}>{t.nav.other}</a></li></ul>
     </nav>
   </div>
 </header>

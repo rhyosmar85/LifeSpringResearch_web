@@ -1,7 +1,7 @@
 ---
 import { openStudies, company, type Lang } from '../data/site';
 import { copy, years } from '../i18n';
-import { studyPaths } from '../i18n/routes';
+import { studyPaths, withBase } from '../i18n/routes';
 import Icon from './Icon.astro';
 const { lang, level = 'h2' } = Astro.props as { lang: Lang; level?: 'h2' | 'h3' };
 const t = copy[lang].studies;
@@ -13,7 +13,7 @@ const H = level;
   <ul class="studies">{openStudies.map((s) => (
     <li class:list={{ open: s.recruiting }}>
       <p class:list={['badge', { soon: !s.recruiting }]}>{s.recruiting ? t.recruiting : t.soon}</p>
-      <H><a href={studyPaths(s)[lang]}>{s[lang].name}</a></H>
+      <H><a href={withBase(studyPaths(s)[lang])}>{s[lang].name}</a></H>
       <p class="purpose">{s[lang].purpose}</p>
       <p class="meta">{years(s.minimumAge) && <span>{t.age}: {years(s.minimumAge)} {t.from}</span>}<span>{t.sponsor}: {s.sponsor}</span></p>
       <p class="more" aria-hidden="true">{t.details}<Icon name="arrow" /></p>

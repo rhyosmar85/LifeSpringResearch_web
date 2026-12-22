@@ -1,5 +1,6 @@
 ---
 import Rings from './Rings.astro';
+import { withBase } from '../i18n/routes';
 import { copy } from '../i18n';
 import type { Lang } from '../data/site';
 interface Props { lang: Lang; title: string; lead: string; crumbs: { name: string; path: string }[] }
@@ -8,7 +9,7 @@ const { lang, title, lead, crumbs } = Astro.props;
 <div class="page-head dark">
   <Rings />
   <div class="wrap">
-    <nav aria-label={copy[lang].common.breadcrumb}><ol>{crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol></nav>
+    <nav aria-label={copy[lang].common.breadcrumb}><ol>{crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={withBase(c.path)}>{c.name}</a>}</li>)}</ol></nav>
     <slot name="before" />
     <h1>{title}</h1>
     <p class="lead">{lead}</p>

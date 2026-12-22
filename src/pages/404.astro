@@ -4,7 +4,7 @@ import { copy } from '../i18n';
 import { href } from '../i18n/routes';
 const langs = ['en', 'es'] as const;
 ---
-<Base lang="en" title="Page not found | LifeSpring Research" description={copy.en.notFound.text} paths={{ en: '/', es: '/es' }} noindex>
+<Base lang="en" title="Page not found | LifeSpring Research" description={copy.en.notFound.text} paths={{ en: '/', es: '/es/' }} noindex>
   <section class="band"><div class="wrap split even">{langs.map((l) => (
     <div lang={l}>{l === 'en' ? <h1>{copy[l].notFound.h1}</h1> : <p class="as-h1">{copy[l].notFound.h1}</p>}<p class="lead">{copy[l].notFound.text}</p>
       <div class="actions"><a class="btn" href={href('home', l)}>{copy[l].nav.home}</a><a class="btn line" href={href('studies', l)}>{copy[l].nav.studies}</a></div></div>

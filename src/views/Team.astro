@@ -1,6 +1,7 @@
 ---
 import { copy } from '../i18n';
 import type { Lang } from '../data/site';
+import { withBase } from '../i18n/routes';
 import { people } from '../data/people';
 import PageHead from '../components/PageHead.astro';
 import Visit from '../components/Visit.astro';
@@ -11,7 +12,7 @@ const initials = (n: string) => { const w = n.split(',')[0].split(' '); return w
 <PageHead lang={lang} title={t.h1} lead={t.lead} crumbs={crumbs} />
 <section class="band"><ul class="wrap team">{people.map((p) => (
   <li>
-    {p.photo ? <img src={p.photo} alt={p.name} width="480" height="528" loading="lazy" decoding="async" /> : <span class="mono" aria-hidden="true">{initials(p.name)}</span>}
+    {p.photo ? <img src={withBase(p.photo)} alt={p.name} width="480" height="528" loading="lazy" decoding="async" /> : <span class="mono" aria-hidden="true">{initials(p.name)}</span>}
     <h2>{p.name}</h2><p class="role">{t.people[p.id].role}</p><p class="muted">{t.people[p.id].text}</p>
   </li>
 ))}</ul></section>
