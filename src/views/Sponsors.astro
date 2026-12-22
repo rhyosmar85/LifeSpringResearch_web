@@ -1,0 +1,41 @@
+---
+import { copy, mailto, phase } from '../i18n';
+import { company, trials, type Lang } from '../data/site';
+import PageHead from '../components/PageHead.astro';
+import Record from '../components/Record.astro';
+import Icon from '../components/Icon.astro';
+const { lang, crumbs } = Astro.props as { lang: Lang; crumbs: any[] };
+const t = copy[lang].sponsors;
+---
+<PageHead lang={lang} title={t.h1} lead={t.lead} crumbs={crumbs}>
+  <div class="actions"><a class="btn" href={mailto(t.subject)}><Icon name="mail" />{t.contact}</a><a class="btn line" href={`tel:${company.phone}`}><Icon name="phone" />{company.phoneLabel}</a></div>
+</PageHead>
+<section class="band surface"><div class="wrap"><Record lang={lang} /></div></section>
+<section class="band"><div class="wrap split">
+  <h2>{t.offerTitle}</h2>
+  <ul class="ruled">{t.offer.map((o) => <li><h3>{o.title}</h3><p>{o.text}</p></li>)}</ul>
+</div></section>
+<section class="band surface"><div class="wrap">
+  <h2 id="trials">{t.tableTitle}</h2><p class="muted intro">{t.tableText}</p>
+  <table aria-labelledby="trials">
+    <thead><tr><th scope="col">{t.cols.trial}</th><th scope="col">{t.cols.sponsor}</th><th scope="col">{t.cols.phase}</th><th scope="col">{t.cols.status}</th><th scope="col">{t.cols.start}</th></tr></thead>
+    <tbody>{trials.map((s) => (
+      <tr><th scope="row"><a href={`https://clinicaltrials.gov/study/${s.nct}`}>{s.nct}</a><span lang="en">{s.title}</span></th>
+        <td data-l={t.cols.sponsor}>{s.sponsor}</td><td data-l={t.cols.phase}>{phase(s.phases)}</td><td data-l={t.cols.status}>{t.status[s.siteStatus] ?? s.siteStatus}</td><td data-l={t.cols.start}>{s.start?.slice(0, 4)}</td></tr>
+    ))}</tbody>
+  </table>
+</div></section>
+<style>
+  .intro { margin-block: 1rem 2rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: start; vertical-align: top; padding: 1rem 1.25rem 1rem 0; border-top: 1px solid var(--line); }
+  thead th { border: 0; padding-block: 0.5rem; color: var(--muted); font-weight: 600; font-size: 0.9375rem; }
+  tbody th { width: 46%; font-weight: 400; } tbody th a { font-weight: 700; } tbody th span { display: block; margin-top: 0.2rem; }
+  @media (max-width: 48rem) {
+    thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    table, tbody, tr, tbody th, td { display: block; width: auto; }
+    tr { padding-block: 1.25rem; border-top: 1px solid var(--line); }
+    th, td { border: 0; padding: 0.2rem 0; }
+    td::before { content: attr(data-l) ': '; color: var(--muted); }
+  }
+</style>

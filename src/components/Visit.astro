@@ -1,0 +1,23 @@
+---
+import { company, type Lang } from '../data/site';
+import { copy } from '../i18n';
+import Icon from './Icon.astro';
+const { lang, title } = Astro.props as { lang: Lang; title: string };
+const t = copy[lang];
+---
+<section class="band surface">
+  <div class="wrap split even">
+    <div>
+      <h2>{title}</h2>
+      <p class="addr">{company.street}<br />{company.city}, {company.region} {company.zip}</p>
+      <div class="actions"><a class="btn" href={company.map}><Icon name="pin" />{t.common.directions}</a></div>
+    </div>
+    <ul class="ruled">
+      <li><h3>{t.common.hoursLabel}</h3><p>{t.common.hours}</p></li>
+      <li><h3>{t.common.call}</h3><p><a href={`tel:${company.phone}`}>{company.phoneLabel}</a></p></li>
+      <li><h3>WhatsApp</h3><p><a href={`https://wa.me/${company.whatsapp}`}>{company.whatsappLabel}</a></p></li>
+      <li><h3>{t.common.email}</h3><p><a href={`mailto:${company.email}`}>{company.email}</a></p></li>
+    </ul>
+  </div>
+</section>
+<style>.addr { margin-top: 1.25rem; font: 600 clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem)/1.4 var(--display); }</style>

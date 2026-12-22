@@ -1,0 +1,34 @@
+---
+// A seedling rising from spring water: the company name, drawn.
+---
+<svg class="art" viewBox="0 0 720 720" aria-hidden="true">
+  <defs>
+    <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a525b" /><stop offset="1" stop-color="#063e46" /></linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a7a80" /><stop offset="1" stop-color="#075f68" /></linearGradient>
+    <linearGradient id="w3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06b1b3" /><stop offset="1" stop-color="#07898d" /></linearGradient>
+    <linearGradient id="w4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cf0ec" /><stop offset="1" stop-color="#04c5c5" /></linearGradient>
+    <linearGradient id="l1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#b8f5f1" /></linearGradient>
+    <linearGradient id="l2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe873" /><stop offset="1" stop-color="#ffc800" /></linearGradient>
+  </defs>
+  <g class="water">
+    <ellipse cx="370" cy="560" rx="560" ry="236" fill="url(#w1)" />
+    <ellipse cx="370" cy="556" rx="410" ry="168" fill="url(#w2)" />
+    <ellipse cx="370" cy="552" rx="276" ry="110" fill="url(#w3)" />
+    <ellipse cx="370" cy="548" rx="158" ry="60" fill="url(#w4)" />
+    <ellipse cx="370" cy="546" rx="66" ry="23" fill="#eafffd" />
+  </g>
+  <path d="M352 546c-4-86 2-168 26-250l16 5c-22 80-26 160-10 245z" fill="#f4fffe" />
+  <path d="M370 548c-2-86 4-166 24-247l-7-2c-24 82-30 164-25 248z" fill="#04d6d5" opacity=".5" />
+  <path d="M388 306C376 176 452 76 604 48c26 150-52 262-216 258Z" fill="url(#l1)" />
+  <path d="M388 306C430 212 500 126 604 48c26 150-52 262-216 258Z" fill="#7fe9e5" opacity=".55" />
+  <path d="M366 398C330 292 240 238 112 256c10 118 112 184 254 142Z" fill="url(#l2)" />
+  <path d="M366 398C292 336 212 290 112 256c10 118 112 184 254 142Z" fill="#e0a800" opacity=".5" />
+  <circle cx="250" cy="484" r="11" fill="#eafffd" /><circle cx="506" cy="462" r="8" fill="#6cf0ec" /><circle cx="292" cy="446" r="6" fill="#6cf0ec" />
+</svg>
+<style>
+  .art { overflow: visible; }
+  .water ellipse { transform-box: fill-box; transform-origin: center; animation: swell 7s ease-in-out infinite alternate; }
+  .water ellipse:nth-child(2) { animation-delay: -1.500s; } .water ellipse:nth-child(3) { animation-delay: -3s; } .water ellipse:nth-child(4) { animation-delay: -4.500s; }
+  @keyframes swell { to { transform: scale(1.035); } }
+  @media (prefers-reduced-motion: reduce) { .water ellipse { animation: none; } }
+</style>

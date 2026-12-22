@@ -1,0 +1,41 @@
+---
+import { company, type Lang } from '../data/site';
+import { copy } from '../i18n';
+import { href, type PageKey } from '../i18n/routes';
+interface Props { lang: Lang; paths: Record<Lang, string> }
+const { lang, paths } = Astro.props;
+const t = copy[lang];
+const other = lang === 'en' ? 'es' : 'en';
+const keys: PageKey[] = ['studies', 'immigration', 'sponsors', 'team', 'faq', 'contact', 'privacy'];
+const label = (k: PageKey) => (k === 'privacy' ? t.common.privacy : t.nav[k as 'studies']);
+---
+<footer class="dark">
+  <div class="wrap grid">
+    <div class="stack">
+      <p class="name">{company.name}</p>
+      <address>{company.street}<br />{company.city}, {company.region} {company.zip}</address>
+      <p>{t.common.hours}</p>
+    </div>
+    <ul>
+      <li><a href={`tel:${company.phone}`}>{company.phoneLabel}</a></li>
+      <li><a href={`https://wa.me/${company.whatsapp}`}>WhatsApp {company.whatsappLabel}</a></li>
+      <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+      <li><a href={company.facebook}>Facebook</a></li>
+      <li><a href={company.instagram}>Instagram</a></li>
+    </ul>
+    <ul class="links">
+      {keys.map((k) => <li><a href={href(k, lang)}>{label(k)}</a></li>)}
+      <li><a href={paths[other]} lang={other} hreflang={other}>{t.nav.other}</a></li>
+    </ul>
+  </div>
+  <p class="wrap legal">© {new Date().getFullYear()} {company.name}. {t.contact.emergency}</p>
+</footer>
+<style>
+  footer { background: var(--deeper); padding-block: 3.5rem 2rem; }
+  .grid { display: grid; gap: 2rem; }
+  @media (min-width: 48rem) { .grid { grid-template-columns: 5fr 3fr 4fr; } .links { columns: 2; } }
+  .name { font: 800 1.375rem/1.2 var(--display); }
+  address { font-style: normal; }
+  li a { display: inline-flex; align-items: center; min-height: 2.5rem; color: #dff3f3; }
+  .legal { max-width: var(--wide); margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
+</style>

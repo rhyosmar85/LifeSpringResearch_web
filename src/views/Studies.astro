@@ -1,0 +1,14 @@
+---
+import { copy } from '../i18n';
+import type { Lang } from '../data/site';
+import PageHead from '../components/PageHead.astro';
+import StudyList from '../components/StudyList.astro';
+import Visit from '../components/Visit.astro';
+const { lang, crumbs } = Astro.props as { lang: Lang; crumbs: any[] };
+const t = copy[lang];
+---
+<PageHead lang={lang} title={t.studies.h1} lead={t.studies.lead} crumbs={crumbs} />
+<section class="band"><div class="wrap"><StudyList lang={lang} /><p class="muted small src">{t.studies.source}</p></div></section>
+<section class="band surface"><div class="wrap"><h2>{t.home.stepsTitle}</h2><ol class="steps">{t.home.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol></div></section>
+<Visit lang={lang} title={t.home.visitTitle} />
+<style>.src { margin-top: 1.5rem; }</style>

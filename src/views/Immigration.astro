@@ -1,0 +1,28 @@
+---
+import { copy, whatsapp } from '../i18n';
+import { company, type Lang } from '../data/site';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Visit from '../components/Visit.astro';
+const { lang, crumbs } = Astro.props as { lang: Lang; crumbs: any[] };
+const t = copy[lang].immigration;
+---
+<PageHead lang={lang} title={t.h1} lead={t.lead} crumbs={crumbs}>
+  <div class="actions"><a class="btn" href={`tel:${company.phone}`}><Icon name="phone" />{t.book}</a><a class="btn line" href={whatsapp(t.message)}><Icon name="chat" />WhatsApp</a></div>
+</PageHead>
+<section class="band"><div class="wrap split">
+  <div><h2>{t.bringTitle}</h2></div>
+  <ul class="ruled">{t.bring.map((b) => <li><h3>{b.title}</h3><p>{b.text}</p></li>)}</ul>
+</div></section>
+<section class="band surface"><div class="wrap"><h2>{t.stepsTitle}</h2><ol class="steps">{t.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol></div></section>
+<section class="band"><div class="wrap split">
+  <h2>{t.vaccines}</h2>
+  <div class="stack"><ul class="vac">{t.vaccinesText.map((v) => <li><Icon name="check" />{v}</li>)}</ul>
+    <div class="note stack"><p>{t.official} <a href="https://www.uscis.gov/i-693">{t.officialLink}</a></p><p class="muted">{t.disclaimer}</p></div></div>
+</div></section>
+<Visit lang={lang} title={copy[lang].home.visitTitle} />
+<style>
+  .vac { display: grid; gap: 1rem; margin-bottom: 2rem; }
+  .vac li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; font-size: 1.125rem; }
+  .vac :global(svg) { color: var(--link); }
+</style>

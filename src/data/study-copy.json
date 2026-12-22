@@ -1,0 +1,58 @@
+{
+  "NCT07797335": {
+    "reviewed": false,
+    "slug": "type-2-diabetes-heart-risk",
+    "slugEs": "diabetes-tipo-2-riesgo-cardiaco",
+    "en": {
+      "name": "Type 2 diabetes with higher heart risk",
+      "purpose": "This study compares a once-weekly study medicine, zenagamtide, with insulin glargine in people with type 2 diabetes who have a higher risk of heart and blood vessel disease.",
+      "who": [
+        "Age 45 or older",
+        "Type 2 diabetes for at least 180 days",
+        "Taking 1 to 3 diabetes pills at a stable dose",
+        "Higher risk of heart or blood vessel disease"
+      ],
+      "seoTitle": "Type 2 Diabetes Study in Miami | LifeSpring Research",
+      "seoDescription": "A Miami study for adults 45+ with type 2 diabetes and higher heart risk. No cost and no insurance needed. See who may be able to join."
+    },
+    "es": {
+      "name": "Diabetes tipo 2 con mayor riesgo cardíaco",
+      "purpose": "Este estudio compara un medicamento en investigación de uso semanal, la zenagamtida, con la insulina glargina en personas con diabetes tipo 2 que tienen mayor riesgo de enfermedades del corazón y de los vasos sanguíneos.",
+      "who": [
+        "45 años o más",
+        "Diabetes tipo 2 desde hace al menos 180 días",
+        "Tomar de 1 a 3 pastillas para la diabetes en dosis estable",
+        "Mayor riesgo de enfermedad del corazón o de los vasos sanguíneos"
+      ],
+      "seoTitle": "Estudio de diabetes tipo 2 en Miami | LifeSpring Research",
+      "seoDescription": "Estudio en Miami para mayores de 45 años con diabetes tipo 2 y riesgo cardíaco. Sin costo ni seguro médico. Vea quién puede participar."
+    }
+  },
+  "NCT07861100": {
+    "reviewed": false,
+    "slug": "heart-disease-weight",
+    "slugEs": "enfermedad-cardiaca-peso",
+    "en": {
+      "name": "Heart disease with overweight or obesity",
+      "purpose": "This study compares a study medicine, zenagamtide, with a placebo in people who have established heart or blood vessel disease and are living with overweight or obesity.",
+      "who": [
+        "Age 45 or older",
+        "Established atherosclerotic cardiovascular disease",
+        "Overweight or obesity"
+      ],
+      "seoTitle": "Heart Disease and Weight Study in Miami | LifeSpring",
+      "seoDescription": "A Miami study for adults 45+ with heart or vessel disease and overweight or obesity. No cost, no insurance needed. See who may join."
+    },
+    "es": {
+      "name": "Enfermedad cardíaca con sobrepeso u obesidad",
+      "purpose": "Este estudio compara un medicamento en investigación, la zenagamtida, con un placebo en personas que tienen una enfermedad establecida del corazón o de los vasos sanguíneos y viven con sobrepeso u obesidad.",
+      "who": [
+        "45 años o más",
+        "Enfermedad cardiovascular aterosclerótica establecida",
+        "Sobrepeso u obesidad"
+      ],
+      "seoTitle": "Estudio de corazón y peso en Miami | LifeSpring Research",
+      "seoDescription": "Estudio en Miami para mayores de 45 años con enfermedad cardíaca y sobrepeso u obesidad. Sin costo ni seguro médico. Vea los requisitos."
+    }
+  }
+}

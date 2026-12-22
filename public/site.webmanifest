@@ -1,0 +1,1 @@
+{ "name": "LifeSpring Research Foundation", "short_name": "LifeSpring", "start_url": "/", "display": "browser", "background_color": "#ffffff", "theme_color": "#05343b", "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }] }

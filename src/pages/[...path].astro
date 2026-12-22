@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { copy } from '../i18n';
+import { allRoutes, href } from '../i18n/routes';
+import { company, openStudies, type Lang } from '../data/site';
+import Home from '../views/Home.astro';
+import Studies from '../views/Studies.astro';
+import Study from '../views/Study.astro';
+import Immigration from '../views/Immigration.astro';
+import Sponsors from '../views/Sponsors.astro';
+import Team from '../views/Team.astro';
+import Faq from '../views/Faq.astro';
+import Contact from '../views/Contact.astro';
+import Privacy from '../views/Privacy.astro';
+
+export const getStaticPaths = () =>
+  allRoutes().map((r) => ({ params: { path: r.paths[r.lang].slice(1) || undefined }, props: r }));
+
+const { key, lang, paths, nct } = Astro.props as ReturnType<typeof allRoutes>[number];
+const t = copy[lang as Lang];
+const study = openStudies.find((s) => s.nct === nct);
+const site = Astro.site!.origin;
+const clinic = { '@id': `${site}#clinic` };
+
+const meta = study
+  ? { title: study[lang].seoTitle, description: study[lang].seoDescription }
+  : t.meta[key as keyof typeof t.meta];
+
+const crumbs = key === 'home' ? [] : [
+  { name: t.nav.home, path: href('home', lang) },
+  ...(study ? [{ name: t.nav.studies, path: href('studies', lang) }] : []),
+  { name: study ? study[lang].name : key === 'privacy' ? t.common.privacy : t.nav[key as 'faq'], path: paths[lang] },
+];
+
+const schema: object[] = [];
+if (key === 'faq') schema.push({ '@type': 'FAQPage', mainEntity: t.faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) });
+if (key === 'immigration') schema.push({ '@type': 'Service', name: t.immigration.h1, serviceType: 'Immigration medical examination (Form I-693)', provider: clinic, areaServed: { '@type': 'City', name: 'Miami' }, availableChannel: { '@type': 'ServiceChannel', servicePhone: company.phone } });
+if (study) schema.push({ '@type': 'MedicalTrial', name: study[lang].name, alternateName: study.title, description: study[lang].purpose, identifier: study.nct, sameAs: `https://clinicaltrials.gov/study/${study.nct}`, status: study.recruiting ? 'https://schema.org/Recruiting' : 'https://schema.org/NotYetRecruiting', sponsor: { '@type': 'Organization', name: study.sponsor }, healthCondition: study.conditions.map((name) => ({ '@type': 'MedicalCondition', name })), studyLocation: clinic });
+
+const message = study ? `${t.studies.message} ${study.nct}.` : key === 'immigration' ? t.contact.messages.exam : key === 'studies' ? t.contact.messages.study : undefined;
+---
+<Base lang={lang} title={meta.title} description={meta.description} paths={paths} schema={schema} crumbs={crumbs} current={study ? 'studies' : key} message={message}>
+  {key === 'home' && <Home lang={lang} />}
+  {key === 'studies' && <Studies lang={lang} crumbs={crumbs} />}
+  {study && <Study lang={lang} crumbs={crumbs} study={study} />}
+  {key === 'immigration' && <Immigration lang={lang} crumbs={crumbs} />}
+  {key === 'sponsors' && <Sponsors lang={lang} crumbs={crumbs} />}
+  {key === 'team' && <Team lang={lang} crumbs={crumbs} />}
+  {key === 'faq' && <Faq lang={lang} crumbs={crumbs} />}
+  {key === 'contact' && <Contact lang={lang} crumbs={crumbs} />}
+  {key === 'privacy' && <Privacy lang={lang} crumbs={crumbs} />}
+</Base>

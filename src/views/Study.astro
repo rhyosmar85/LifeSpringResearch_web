@@ -1,0 +1,41 @@
+---
+import { copy, phase, whatsapp, years } from '../i18n';
+import { company, type Lang, type OpenStudy } from '../data/site';
+import { href } from '../i18n/routes';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+const { lang, crumbs, study: s } = Astro.props as { lang: Lang; crumbs: any[]; study: OpenStudy };
+const t = copy[lang];
+const u = t.studies;
+---
+<PageHead lang={lang} title={s[lang].name} lead={s[lang].purpose} crumbs={crumbs}>
+  <p slot="before" class:list={['badge', { soon: !s.recruiting }]}>{s.recruiting ? u.recruiting : u.soon}</p>
+  <div class="actions">
+    <a class="btn" href={`tel:${company.phone}`}><Icon name="phone" />{s.recruiting ? u.ask : u.askSoon}</a>
+    <a class="btn line" href={whatsapp(`${u.message} ${s.nct}.`)}><Icon name="chat" />WhatsApp</a>
+  </div>
+  <p class="help small muted">{u.help}</p>
+</PageHead>
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>{u.who}</h2>
+    <ul class="who">{s[lang].who.map((w) => <li><Icon name="check" />{w}</li>)}</ul>
+    <p class="muted">{u.whoNote}</p>
+  </div>
+  <ul class="ruled facts">
+    <li><h3>{u.where}</h3><p>{company.name}<br />{company.street}, {company.city}, {company.region} {company.zip}</p></li>
+    <li><h3>{u.sponsor}</h3><p>{s.sponsor}</p></li>
+    <li><h3>{u.phase}</h3><p>{phase(s.phases)}</p></li>
+    {years(s.minimumAge) && <li><h3>{u.age}</h3><p>{years(s.minimumAge)} {u.from}</p></li>}
+    <li><h3>{u.number}</h3><p>{s.nct}<br /><a href={`https://clinicaltrials.gov/study/${s.nct}`}>{u.registry}</a></p></li>
+  </ul>
+</div>
+<p class="wrap back"><a href={href('studies', lang)}>{u.back}</a></p></section>
+<style>
+  .badge { margin-bottom: 1.25rem; }
+  .help { margin-top: 1rem; }
+  .who { display: grid; gap: 1rem; margin-block: 1.75rem; }
+  .who li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; font-weight: 500; font-size: 1.125rem; }
+  .who :global(svg) { color: var(--link); }
+  .back { margin-top: 2.5rem; font-weight: 700; }
+</style>

@@ -1,0 +1,61 @@
+---
+import { company, type Lang } from '../data/site';
+import { copy } from '../i18n';
+import { href, type PageKey } from '../i18n/routes';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; paths: Record<Lang, string>; current?: string }
+const { lang, paths, current } = Astro.props;
+const t = copy[lang];
+const other = lang === 'en' ? 'es' : 'en';
+const keys: PageKey[] = ['studies', 'immigration', 'sponsors', 'team', 'faq', 'contact'];
+const label = (k: PageKey) => t.nav[k as 'studies'];
+---
+<header class="dark">
+  <div class="wrap bar">
+    <a class="brand" href={href('home', lang)} aria-label={`${company.short}, ${t.nav.home}`}><img src="/brand/mark.png" alt="" width="44" height="44" /><b>LifeSpring <span>Research</span></b></a>
+    <nav class="desk" aria-label={t.nav.main}>
+      <ul>{keys.map((k) => <li><a href={href(k, lang)} aria-current={current === k ? 'page' : undefined}>{label(k)}</a></li>)}</ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      {(['en', 'es'] as const).map((l) => l === lang
+        ? <span aria-current="true"><abbr title={l === 'en' ? 'English' : 'Español'}>{l.toUpperCase()}</abbr></span>
+        : <a href={paths[other]} lang={other} hreflang={other} aria-label={t.nav.switchLabel}>{l.toUpperCase()}</a>)}
+    </div>
+    <button class="burger" type="button" popovertarget="menu" aria-label={t.nav.menu}><Icon name="menu" /></button>
+  </div>
+  <div id="menu" class="dark" popover>
+    <div class="menu-top">
+      <span class="brand"><img src="/brand/mark.png" alt="" width="44" height="44" /><b>LifeSpring <span>Research</span></b></span>
+      <button class="burger" type="button" popovertarget="menu" popovertargetaction="hide" aria-label={t.nav.close}><Icon name="close" /></button>
+    </div>
+    <nav aria-label={t.nav.menu}>
+      <ul>{keys.map((k) => <li><a href={href(k, lang)} aria-current={current === k ? 'page' : undefined}>{label(k)}</a></li>)}
+        <li><a href={paths[other]} lang={other} hreflang={other}>{t.nav.other}</a></li></ul>
+    </nav>
+  </div>
+</header>
+<style>
+  header { position: sticky; top: 0; z-index: 30; }
+  .bar { display: flex; align-items: center; gap: 1.25rem; min-height: 4.75rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; color: #fff; font: 800 1.375rem/1 var(--display); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+  .brand img { border-radius: 0.6rem; } .brand b { font-weight: 800; }
+  .brand span { color: var(--spring); font-weight: 600; }
+  @media (max-width: 26rem) { .brand { font-size: 1.0625rem; line-height: 1.1; gap: 0.5rem; } .brand b span { display: block; } .brand img { width: 36px; height: 36px; } .bar { gap: 0.5rem; } }
+  .desk ul { display: flex; gap: 0.25rem; }
+  .desk a { display: flex; align-items: center; min-height: 2.75rem; padding-inline: 0.75rem; border-radius: 99rem; color: #f2fbfb; font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; }
+  .desk a:hover { background: #ffffff1f; }
+  .desk a[aria-current] { box-shadow: inset 0 0 0 2px var(--spring); }
+  .lang { display: flex; padding: 0.2rem; border-radius: 99rem; background: #ffffff1f; }
+  .lang > * { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border-radius: 99rem; color: #fff; font-weight: 700; text-decoration: none; }
+  .lang > a:hover { background: #ffffff26; }
+  .lang > span { background: var(--spring); color: var(--night-ink); }
+  abbr { text-decoration: none; }
+  .burger { display: none; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+  #menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0 var(--gutter) 2rem; border: 0; overflow: auto; }
+  .menu-top { display: flex; align-items: center; min-height: 4.75rem; }
+  .menu-top .burger { display: grid; }
+  #menu li { border-top: 1px solid var(--line); }
+  #menu li a { display: block; padding-block: 1.1rem; color: #fff; font: 700 1.5rem/1.2 var(--display); text-decoration: none; }
+  #menu li a[aria-current] { color: var(--spring); }
+  @media (max-width: 68rem) { .desk { display: none; } .burger { display: grid; } }
+</style>

@@ -1,0 +1,10 @@
+---
+import { copy } from '../i18n';
+import type { Lang } from '../data/site';
+import PageHead from '../components/PageHead.astro';
+const { lang, crumbs } = Astro.props as { lang: Lang; crumbs: any[] };
+const t = copy[lang].privacy;
+---
+<PageHead lang={lang} title={t.h1} lead={t.lead} crumbs={crumbs} />
+<section class="band"><div class="wrap body"><p class="note"><strong>{t.draft}</strong></p>{t.sections.map((s) => <div><h2>{s.title}</h2><p>{s.text}</p></div>)}</div></section>
+<style>.body { display: grid; gap: 2.25rem; } h2 { font-size: 1.5rem; margin-bottom: 0.6rem; } .note { justify-self: start; }</style>
