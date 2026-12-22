@@ -115,7 +115,6 @@ export const en = {
   },
   privacy: {
     h1: 'Website privacy', lead: 'This notice covers this website only. Our clinic gives you separate documents about your medical information.',
-    draft: 'Draft for legal review. Not yet approved by the company.',
     sections: [
       { title: 'What this website collects', text: 'This website has no accounts, no forms that store data, no advertising trackers and no analytics cookies. Our hosting provider keeps standard technical logs, such as IP addresses, to deliver the site and keep it secure.' },
       { title: 'When you contact us', text: 'If you call, email or message us, we receive what you choose to share and use it to answer you. WhatsApp and your email provider handle those messages under their own privacy terms, so please do not send medical details that way.' },

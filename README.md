@@ -43,7 +43,7 @@ the entry by hand if you close enrollment first.
 ## Before launch
 
 - [ ] Approve study wording and set `reviewed` to `true`
-- [ ] Legal review of the privacy notice, then remove its draft line
+- [ ] Legal review of the privacy notice
 - [ ] Confirm phone numbers, hours, team names and titles, and the FAQ answers
 - [ ] Native Spanish review
 - [ ] Confirm each person agrees to their photo being in the new site and repository

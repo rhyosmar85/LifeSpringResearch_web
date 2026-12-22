@@ -117,7 +117,6 @@ export const es: Copy = {
   },
   privacy: {
     h1: 'Privacidad del sitio web', lead: 'Este aviso se refiere solo a este sitio web. Nuestra clínica le entrega documentos aparte sobre su información médica.',
-    draft: 'Borrador para revisión legal. La empresa aún no lo ha aprobado.',
     sections: [
       { title: 'Qué recopila este sitio web', text: 'Este sitio no tiene cuentas, formularios que guarden datos, rastreadores publicitarios ni cookies de análisis. Nuestro proveedor de alojamiento guarda registros técnicos habituales, como direcciones IP, para mostrar el sitio y mantenerlo seguro.' },
       { title: 'Cuando se comunica con nosotros', text: 'Si nos llama o nos escribe, recibimos lo que usted decida contarnos y lo usamos para responderle. WhatsApp y su proveedor de correo tratan esos mensajes según sus propias políticas, así que no envíe datos médicos por esos medios.' },
