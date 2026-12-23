@@ -44,7 +44,7 @@ export const es: Copy = {
     purpose: 'De qué trata el estudio', who: 'Quién podría participar', whoNote: 'Este es un resumen breve. El estudio tiene más requisitos y solo el médico del estudio puede confirmar si usted los cumple.',
     where: 'Dónde', sponsor: 'Patrocinador', registry: 'Registro completo en ClinicalTrials.gov (en inglés)', number: 'Número del estudio', ask: 'Preguntar por este estudio', askSoon: 'Preguntar cuándo abre', status: 'Estado',
     help: 'Puede llamarnos o escribirnos. Por favor, no envíe datos médicos por WhatsApp ni por correo.', back: 'Todos los estudios',
-    message: 'Hola, quisiera información sobre el estudio', expect: 'Qué puede esperar', voluntary: 'La participación es voluntaria.',
+    message: 'Hola, quisiera información sobre el estudio', expect: 'Qué puede esperar', interested: '¿Le interesa participar?', contactUs: 'Comuníquese con nosotros hoy para obtener más información y saber si califica.', voluntary: 'La participación es voluntaria.',
   },
   immigration: {
     h1: 'Examen médico de inmigración en Miami', lead: 'USCIS pide a la mayoría de los solicitantes de la residencia un examen médico hecho por un médico civil autorizado y registrado en el Formulario I-693. Hacemos el examen, pedimos los análisis y completamos el formulario.',

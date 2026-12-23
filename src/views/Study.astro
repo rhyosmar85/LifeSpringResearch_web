@@ -26,6 +26,7 @@ const ages = s.ages && (s.ages.max ? `${s.ages.min}–${s.ages.max}` : `${s.ages
     {s[lang].consent && <p class="note consent">{s[lang].consent}</p>}
     <h2 class="next">{u.expect}</h2>
     <ul class="who">{s[lang].expect.map((w) => <li><Icon name="check" />{w}</li>)}</ul>
+    <div class="note stack"><h2>{u.interested}</h2><p>{u.contactUs}</p><a class="btn" href={`tel:${company.phone}`}><Icon name="phone" />{company.phoneLabel}</a></div>
   </div>
   <ul class="ruled facts">
     <li><h3>{u.where}</h3><p>{company.name}<br />{company.street}, {company.city}, {company.region} {company.zip}</p></li>

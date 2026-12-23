@@ -5,19 +5,19 @@
     "slug": "heart-disease-weight",
     "slugEs": "enfermedad-cardiaca-peso",
     "en": {
-      "name": "Heart disease and weight management",
-      "question": "Do you have a history of heart attack, stroke or peripheral artery disease?",
-      "purpose": "We are conducting a clinical research study of an investigational medication in adults with cardiovascular disease who are overweight or living with obesity.",
+      "name": "Heart Disease & Weight Management Clinical Research Study",
+      "question": "Do you have a history of heart attack, stroke, or peripheral artery disease?",
+      "purpose": "Life Spring Research Foundation is conducting a clinical research study evaluating an investigational medication in adults with cardiovascular disease who are overweight or living with obesity.",
       "who": [
-        "Age 45 or older",
-        "Body mass index (BMI) of 27 or higher",
-        "History of heart attack, stroke or symptomatic peripheral artery disease",
-        "With or without type 2 diabetes"
+        "Are 45 years of age or older.",
+        "Have a body mass index (BMI) of 27 or higher.",
+        "Have a history of heart attack, stroke, or symptomatic peripheral artery disease.",
+        "Have or do not have type 2 diabetes."
       ],
       "expect": [
-        "Study-related medical evaluations",
-        "Once-weekly injections of the investigational medication or placebo",
-        "Regular health monitoring by our clinical research team"
+        "Study-related medical evaluations.",
+        "Once-weekly injections of the investigational medication or placebo.",
+        "Regular health monitoring by our clinical research team."
       ],
       "seoTitle": "Heart Disease and Weight Study in Miami | LifeSpring",
       "seoDescription": "A Miami study for adults 45+ with a history of heart attack, stroke or artery disease and a BMI of 27 or higher. See who may qualify."
@@ -47,20 +47,20 @@
     "slug": "type-2-diabetes-heart-risk",
     "slugEs": "diabetes-tipo-2-riesgo-cardiaco",
     "en": {
-      "name": "Type 2 diabetes and cardiovascular health",
+      "name": "Type 2 Diabetes & Cardiovascular Health Clinical Research Study",
       "question": "Are you living with type 2 diabetes and have a history of heart disease or chronic kidney disease?",
-      "purpose": "We are conducting a clinical research study of an investigational medication compared with insulin in adults with type 2 diabetes and increased cardiovascular risk.",
+      "purpose": "Life Spring Research Foundation, LLC is conducting a clinical research study evaluating an investigational medication compared to insulin in adults with type 2 diabetes and increased cardiovascular risk.",
       "who": [
-        "Age 45 or older",
-        "Diagnosed with type 2 diabetes for at least 6 months",
-        "Body mass index (BMI) of 25 or higher",
-        "Currently taking oral diabetes medications",
-        "History of heart attack, coronary artery disease, stroke, peripheral artery disease or chronic kidney disease"
+        "Are 45 years of age or older.",
+        "Have been diagnosed with type 2 diabetes for at least 6 months.",
+        "Have a body mass index (BMI) of 25 or higher.",
+        "Are currently taking oral diabetes medications.",
+        "Have a history of heart attack, coronary artery disease, stroke, peripheral artery disease, or chronic kidney disease."
       ],
       "expect": [
-        "Study-related medical evaluations",
-        "Study medication given by injection",
-        "Regular blood sugar and health monitoring by our clinical research team"
+        "Study-related medical evaluations.",
+        "Study medication administered by injection.",
+        "Regular blood sugar and health monitoring by our clinical research team."
       ],
       "seoTitle": "Type 2 Diabetes Study in Miami | LifeSpring Research",
       "seoDescription": "A Miami study for adults 45+ with type 2 diabetes and heart or chronic kidney disease. See who may qualify and how to ask."
@@ -96,20 +96,20 @@
       "Asthma"
     ],
     "en": {
-      "name": "Uncontrolled asthma",
-      "question": "Are you still having asthma symptoms despite using your prescribed inhalers?",
-      "purpose": "We are conducting a clinical research study of an investigational medication in people with uncontrolled asthma.",
+      "name": "Uncontrolled Asthma Clinical Research Study",
+      "question": "Are you still experiencing asthma symptoms despite using your prescribed inhalers?",
+      "purpose": "Life Spring Research Foundation is conducting a clinical research study evaluating an investigational medication in individuals with uncontrolled asthma.",
       "who": [
-        "Between 12 and 80 years of age",
-        "Diagnosed with asthma for at least 12 months",
-        "Currently using a daily corticosteroid inhaler and an additional asthma controller medication",
-        "At least two significant asthma flare-ups in the past 12 months"
+        "Are between 12 and 80 years of age.",
+        "Have been diagnosed with asthma for at least 12 months.",
+        "Currently use a daily corticosteroid inhaler and an additional asthma controller medication.",
+        "Have experienced at least two significant asthma flare-ups within the past 12 months."
       ],
       "expect": [
-        "Study-related medical evaluations",
-        "Lung function testing",
-        "Study treatment",
-        "Regular asthma and health monitoring by our clinical research team"
+        "Study-related medical evaluations.",
+        "Lung function testing.",
+        "Study treatment.",
+        "Regular asthma and health monitoring by our clinical research team."
       ],
       "consent": "Parental or legal guardian consent and participant assent are required for minors.",
       "seoTitle": "Asthma Study in Miami | LifeSpring Research",
