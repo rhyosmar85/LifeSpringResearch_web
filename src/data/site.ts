@@ -31,17 +31,34 @@ const areas: Record<string, Area> = {
   NCT03760068: 'metabolic', NCT03547583: 'heart', NCT02019264: 'heart', NCT00346216: 'other',
 };
 
-interface StudyText { name: string; purpose: string; who: string[]; seoTitle: string; seoDescription: string }
-interface StudyCopy { reviewed: boolean; slug: string; slugEs: string; en: StudyText; es: StudyText }
+interface StudyText { name: string; question: string; purpose: string; who: string[]; expect: string[]; consent?: string; seoTitle: string; seoDescription: string }
+/** Keyed by NCT number, or by any short id for a study with no registry record. */
+interface StudyCopy {
+  reviewed: boolean; slug: string; slugEs: string; en: StudyText; es: StudyText;
+  /** The company says it is enrolling, even if the registry has not caught up. */
+  enrolling?: boolean;
+  ageMin?: number; ageMax?: number; conditions?: string[];
+}
 const copies = copy as Record<string, StudyCopy>;
 
 export const trials = raw.map((t) => ({ ...t, area: areas[t.nct] ?? ('other' as Area) }));
 
-/** Open studies with plain-language copy. Unreviewed ones never reach a production build. */
-export const openStudies = trials
-  .filter((t) => ['RECRUITING', 'NOT_YET_RECRUITING'].includes(t.siteStatus) && copies[t.nct])
-  .map((t) => ({ ...t, ...copies[t.nct], recruiting: t.siteStatus === 'RECRUITING' }))
-  .filter((t) => t.reviewed || isPreview)
+/**
+ * Studies to advertise. A registry study drops off once ClinicalTrials.gov closes it. A hand-entered
+ * one stays until `enrolling` is removed. Unreviewed ones never reach a production build.
+ */
+export const openStudies = Object.entries(copies)
+  .flatMap(([id, c]) => {
+    const t = trials.find((x) => x.nct === id);
+    if (t ? !['RECRUITING', 'NOT_YET_RECRUITING'].includes(t.siteStatus) : !c.enrolling) return [];
+    if (!c.reviewed && !isPreview) return [];
+    const min = c.ageMin ?? Number(t?.minimumAge?.match(/^(\d+) Year/)?.[1] ?? 0);
+    return [{
+      ...c, id, nct: t?.nct, title: t?.title, sponsor: t?.sponsor, phases: t?.phases,
+      conditions: c.conditions ?? t?.conditions ?? [], recruiting: c.enrolling || t?.siteStatus === 'RECRUITING',
+      ages: c.ageMax ? { min, max: c.ageMax } : min ? { min, max: undefined } : undefined,
+    }];
+  })
   .sort((a, b) => Number(b.recruiting) - Number(a.recruiting));
 
 export type OpenStudy = (typeof openStudies)[number];

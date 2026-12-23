@@ -1,58 +1,139 @@
 {
-  "NCT07797335": {
-    "reviewed": false,
-    "slug": "type-2-diabetes-heart-risk",
-    "slugEs": "diabetes-tipo-2-riesgo-cardiaco",
-    "en": {
-      "name": "Type 2 diabetes with higher heart risk",
-      "purpose": "This study compares a once-weekly study medicine, zenagamtide, with insulin glargine in people with type 2 diabetes who have a higher risk of heart and blood vessel disease.",
-      "who": [
-        "Age 45 or older",
-        "Type 2 diabetes for at least 180 days",
-        "Taking 1 to 3 diabetes pills at a stable dose",
-        "Higher risk of heart or blood vessel disease"
-      ],
-      "seoTitle": "Type 2 Diabetes Study in Miami | LifeSpring Research",
-      "seoDescription": "A Miami study for adults 45+ with type 2 diabetes and higher heart risk. No cost and no insurance needed. See who may be able to join."
-    },
-    "es": {
-      "name": "Diabetes tipo 2 con mayor riesgo cardíaco",
-      "purpose": "Este estudio compara un medicamento en investigación de uso semanal, la zenagamtida, con la insulina glargina en personas con diabetes tipo 2 que tienen mayor riesgo de enfermedades del corazón y de los vasos sanguíneos.",
-      "who": [
-        "45 años o más",
-        "Diabetes tipo 2 desde hace al menos 180 días",
-        "Tomar de 1 a 3 pastillas para la diabetes en dosis estable",
-        "Mayor riesgo de enfermedad del corazón o de los vasos sanguíneos"
-      ],
-      "seoTitle": "Estudio de diabetes tipo 2 en Miami | LifeSpring Research",
-      "seoDescription": "Estudio en Miami para mayores de 45 años con diabetes tipo 2 y riesgo cardíaco. Sin costo ni seguro médico. Vea quién puede participar."
-    }
-  },
   "NCT07861100": {
     "reviewed": false,
+    "enrolling": true,
     "slug": "heart-disease-weight",
     "slugEs": "enfermedad-cardiaca-peso",
     "en": {
-      "name": "Heart disease with overweight or obesity",
-      "purpose": "This study compares a study medicine, zenagamtide, with a placebo in people who have established heart or blood vessel disease and are living with overweight or obesity.",
+      "name": "Heart disease and weight management",
+      "question": "Do you have a history of heart attack, stroke or peripheral artery disease?",
+      "purpose": "We are conducting a clinical research study of an investigational medication in adults with cardiovascular disease who are overweight or living with obesity.",
       "who": [
         "Age 45 or older",
-        "Established atherosclerotic cardiovascular disease",
-        "Overweight or obesity"
+        "Body mass index (BMI) of 27 or higher",
+        "History of heart attack, stroke or symptomatic peripheral artery disease",
+        "With or without type 2 diabetes"
+      ],
+      "expect": [
+        "Study-related medical evaluations",
+        "Once-weekly injections of the investigational medication or placebo",
+        "Regular health monitoring by our clinical research team"
       ],
       "seoTitle": "Heart Disease and Weight Study in Miami | LifeSpring",
-      "seoDescription": "A Miami study for adults 45+ with heart or vessel disease and overweight or obesity. No cost, no insurance needed. See who may join."
+      "seoDescription": "A Miami study for adults 45+ with a history of heart attack, stroke or artery disease and a BMI of 27 or higher. See who may qualify."
     },
     "es": {
-      "name": "Enfermedad cardíaca con sobrepeso u obesidad",
-      "purpose": "Este estudio compara un medicamento en investigación, la zenagamtida, con un placebo en personas que tienen una enfermedad establecida del corazón o de los vasos sanguíneos y viven con sobrepeso u obesidad.",
+      "name": "Enfermedad cardíaca y control de peso",
+      "question": "¿Ha tenido un infarto, un derrame cerebral o enfermedad arterial periférica?",
+      "purpose": "Estamos realizando un estudio de investigación clínica de un medicamento en investigación en adultos con enfermedad cardiovascular que tienen sobrepeso u obesidad.",
       "who": [
         "45 años o más",
-        "Enfermedad cardiovascular aterosclerótica establecida",
-        "Sobrepeso u obesidad"
+        "Índice de masa corporal (IMC) de 27 o más",
+        "Antecedentes de infarto, derrame cerebral o enfermedad arterial periférica con síntomas",
+        "Con o sin diabetes tipo 2"
+      ],
+      "expect": [
+        "Evaluaciones médicas relacionadas con el estudio",
+        "Inyecciones una vez por semana del medicamento en investigación o de un placebo",
+        "Seguimiento regular de su salud por nuestro equipo de investigación"
       ],
       "seoTitle": "Estudio de corazón y peso en Miami | LifeSpring Research",
-      "seoDescription": "Estudio en Miami para mayores de 45 años con enfermedad cardíaca y sobrepeso u obesidad. Sin costo ni seguro médico. Vea los requisitos."
+      "seoDescription": "Estudio en Miami para mayores de 45 años con antecedentes de infarto o derrame y un IMC de 27 o más. Vea si puede participar."
+    }
+  },
+  "NCT07797335": {
+    "reviewed": false,
+    "enrolling": true,
+    "slug": "type-2-diabetes-heart-risk",
+    "slugEs": "diabetes-tipo-2-riesgo-cardiaco",
+    "en": {
+      "name": "Type 2 diabetes and cardiovascular health",
+      "question": "Are you living with type 2 diabetes and have a history of heart disease or chronic kidney disease?",
+      "purpose": "We are conducting a clinical research study of an investigational medication compared with insulin in adults with type 2 diabetes and increased cardiovascular risk.",
+      "who": [
+        "Age 45 or older",
+        "Diagnosed with type 2 diabetes for at least 6 months",
+        "Body mass index (BMI) of 25 or higher",
+        "Currently taking oral diabetes medications",
+        "History of heart attack, coronary artery disease, stroke, peripheral artery disease or chronic kidney disease"
+      ],
+      "expect": [
+        "Study-related medical evaluations",
+        "Study medication given by injection",
+        "Regular blood sugar and health monitoring by our clinical research team"
+      ],
+      "seoTitle": "Type 2 Diabetes Study in Miami | LifeSpring Research",
+      "seoDescription": "A Miami study for adults 45+ with type 2 diabetes and heart or chronic kidney disease. See who may qualify and how to ask."
+    },
+    "es": {
+      "name": "Diabetes tipo 2 y salud cardiovascular",
+      "question": "¿Vive con diabetes tipo 2 y tiene antecedentes de enfermedad del corazón o enfermedad renal crónica?",
+      "purpose": "Estamos realizando un estudio de investigación clínica de un medicamento en investigación comparado con insulina en adultos con diabetes tipo 2 y mayor riesgo cardiovascular.",
+      "who": [
+        "45 años o más",
+        "Diagnóstico de diabetes tipo 2 desde hace al menos 6 meses",
+        "Índice de masa corporal (IMC) de 25 o más",
+        "Tomar actualmente medicamentos orales para la diabetes",
+        "Antecedentes de infarto, enfermedad de las arterias coronarias, derrame cerebral, enfermedad arterial periférica o enfermedad renal crónica"
+      ],
+      "expect": [
+        "Evaluaciones médicas relacionadas con el estudio",
+        "Medicamento del estudio administrado por inyección",
+        "Control regular del azúcar en la sangre y de su salud por nuestro equipo de investigación"
+      ],
+      "seoTitle": "Estudio de diabetes tipo 2 en Miami | LifeSpring Research",
+      "seoDescription": "Estudio en Miami para mayores de 45 años con diabetes tipo 2 y enfermedad del corazón o renal. Vea si puede participar."
+    }
+  },
+  "asthma": {
+    "reviewed": false,
+    "enrolling": true,
+    "slug": "uncontrolled-asthma",
+    "slugEs": "asma-no-controlada",
+    "ageMin": 12,
+    "ageMax": 80,
+    "conditions": [
+      "Asthma"
+    ],
+    "en": {
+      "name": "Uncontrolled asthma",
+      "question": "Are you still having asthma symptoms despite using your prescribed inhalers?",
+      "purpose": "We are conducting a clinical research study of an investigational medication in people with uncontrolled asthma.",
+      "who": [
+        "Between 12 and 80 years of age",
+        "Diagnosed with asthma for at least 12 months",
+        "Currently using a daily corticosteroid inhaler and an additional asthma controller medication",
+        "At least two significant asthma flare-ups in the past 12 months"
+      ],
+      "expect": [
+        "Study-related medical evaluations",
+        "Lung function testing",
+        "Study treatment",
+        "Regular asthma and health monitoring by our clinical research team"
+      ],
+      "consent": "Parental or legal guardian consent and participant assent are required for minors.",
+      "seoTitle": "Asthma Study in Miami | LifeSpring Research",
+      "seoDescription": "Still having asthma symptoms with your inhalers? A Miami study for ages 12 to 80 with uncontrolled asthma. See who may qualify."
+    },
+    "es": {
+      "name": "Asma no controlada",
+      "question": "¿Sigue teniendo síntomas de asma a pesar de usar los inhaladores que le recetaron?",
+      "purpose": "Estamos realizando un estudio de investigación clínica de un medicamento en investigación en personas con asma no controlada.",
+      "who": [
+        "Tener entre 12 y 80 años",
+        "Diagnóstico de asma desde hace al menos 12 meses",
+        "Usar actualmente un inhalador diario con corticosteroide y otro medicamento de control del asma",
+        "Al menos dos crisis de asma importantes en los últimos 12 meses"
+      ],
+      "expect": [
+        "Evaluaciones médicas relacionadas con el estudio",
+        "Pruebas de función pulmonar",
+        "Tratamiento del estudio",
+        "Control regular del asma y de su salud por nuestro equipo de investigación"
+      ],
+      "consent": "Para los menores se requiere el consentimiento de un padre o tutor legal y el asentimiento del participante.",
+      "seoTitle": "Estudio de asma en Miami | LifeSpring Research",
+      "seoDescription": "¿Aún tiene síntomas de asma con sus inhaladores? Estudio en Miami para personas de 12 a 80 años. Vea si puede participar."
     }
   }
 }

@@ -26,10 +26,10 @@ export const studyPaths = (s: { slug: string; slugEs: string }) => ({
 export const allRoutes = () => {
   const langs: Lang[] = ['en', 'es'];
   const base = (Object.keys(pages) as PageKey[]).flatMap((key) =>
-    langs.map((lang) => ({ key: key as PageKey | 'study', lang, paths: { ...pages[key] } as Record<Lang, string>, nct: '' })),
+    langs.map((lang) => ({ key: key as PageKey | 'study', lang, paths: { ...pages[key] } as Record<Lang, string>, id: '' })),
   );
   const studies = openStudies.flatMap((s) =>
-    langs.map((lang) => ({ key: 'study' as const, lang, paths: studyPaths(s) as Record<Lang, string>, nct: s.nct })),
+    langs.map((lang) => ({ key: 'study' as const, lang, paths: studyPaths(s) as Record<Lang, string>, id: s.id })),
   );
   return [...base, ...studies];
 };

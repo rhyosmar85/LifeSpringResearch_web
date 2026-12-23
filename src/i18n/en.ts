@@ -35,14 +35,14 @@ export const en = {
   },
   record: { total: 'registered trials', sponsors: 'lead sponsors', completed: 'completed trials', areaTitle: 'Trials by area', areas: { metabolic: 'Diabetes', heart: 'Heart and circulation', kidney: 'Kidney disease', other: 'Other conditions' } },
   studies: {
-    h1: 'Clinical trials at our Miami clinic', lead: 'These studies list our clinic as a site. Call us to ask about one, even if you are not sure you qualify.',
+    h1: 'Clinical trials at our Miami clinic', lead: 'These studies are running at our clinic. Call us to ask about one, even if you are not sure you qualify.',
     recruiting: 'Enrolling now', soon: 'Not open yet', age: 'Age', from: 'and older', phase: 'Phase', details: 'See who can join',
     none: 'Ask us about current studies', noneText: 'Call us and we will tell you which studies are open or coming soon.',
-    source: 'Study status comes from ClinicalTrials.gov.',
+    source: 'Registered studies are also listed on ClinicalTrials.gov.',
     purpose: 'What the study is about', who: 'Who may be able to join', whoNote: 'This is a short summary. The study has more requirements, and only the study doctor can confirm whether you qualify.',
     where: 'Where', sponsor: 'Sponsor', registry: 'Full record on ClinicalTrials.gov', number: 'Study number', ask: 'Ask about this study', askSoon: 'Ask when it opens', status: 'Status',
     help: 'You can call or write to us. Please do not send medical details by WhatsApp or email.', back: 'All studies',
-    message: 'Hello, I would like information about the study', 
+    message: 'Hello, I would like information about the study', expect: 'What to expect', voluntary: 'Participation is voluntary.', 
   },
   immigration: {
     h1: 'Immigration medical exam in Miami', lead: 'USCIS asks most green card applicants for a medical exam by a civil surgeon, recorded on Form I-693. We do the exam, order the lab tests and complete the form.',

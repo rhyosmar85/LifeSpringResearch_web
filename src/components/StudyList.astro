@@ -1,6 +1,6 @@
 ---
 import { openStudies, company, type Lang } from '../data/site';
-import { copy, years } from '../i18n';
+import { copy } from '../i18n';
 import { studyPaths, withBase } from '../i18n/routes';
 import Icon from './Icon.astro';
 const { lang, level = 'h2' } = Astro.props as { lang: Lang; level?: 'h2' | 'h3' };
@@ -15,14 +15,14 @@ const H = level;
       <p class:list={['badge', { soon: !s.recruiting }]}>{s.recruiting ? t.recruiting : t.soon}</p>
       <H><a href={withBase(studyPaths(s)[lang])}>{s[lang].name}</a></H>
       <p class="purpose">{s[lang].purpose}</p>
-      <p class="meta">{years(s.minimumAge) && <span>{t.age}: {years(s.minimumAge)} {t.from}</span>}<span>{t.sponsor}: {s.sponsor}</span></p>
+      <p class="meta">{s.ages && <span>{t.age}: {s.ages.max ? `${s.ages.min}–${s.ages.max}` : `${s.ages.min} ${t.from}`}</span>}{s.sponsor && <span>{t.sponsor}: {s.sponsor}</span>}</p>
       <p class="more" aria-hidden="true">{t.details}<Icon name="arrow" /></p>
     </li>
   ))}</ul>
 )}
 <style>
   .studies { display: grid; gap: 1.25rem; }
-  @media (min-width: 56rem) { .studies { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  .studies { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
   li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--radius); background: var(--surface); transition: background-color 0.15s; }
   :global(.surface) li { background: var(--panel); }
   li.open { background: var(--deep); color: #f2fbfb; --muted: #b5d6d8; }

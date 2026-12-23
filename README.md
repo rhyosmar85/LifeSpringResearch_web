@@ -35,6 +35,9 @@ The type checker fails if Spanish is missing a key that English has.
 
 ## Publishing a study
 
+Entries keyed by an NCT number follow ClinicalTrials.gov. Any other key (such as `asthma`) is a study you manage
+by hand: it stays listed until you delete `"enrolling": true`.
+
 An open study is shown in production only when `src/data/study-copy.json` has an entry for it with
 `"reviewed": true`. Set that after the sponsor or IRB has approved the wording. A study leaves the
 site at the next daily sync once ClinicalTrials.gov marks it closed. The registry can lag, so remove

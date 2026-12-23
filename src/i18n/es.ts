@@ -37,14 +37,14 @@ export const es: Copy = {
   },
   record: { total: 'estudios registrados', sponsors: 'patrocinadores principales', completed: 'estudios completados', areaTitle: 'Estudios por área', areas: { metabolic: 'Diabetes', heart: 'Corazón y circulación', kidney: 'Enfermedad renal', other: 'Otras enfermedades' } },
   studies: {
-    h1: 'Estudios clínicos en nuestra clínica de Miami', lead: 'Estos estudios incluyen a nuestra clínica como centro. Llámenos para preguntar, aunque no sepa si cumple los requisitos.',
+    h1: 'Estudios clínicos en nuestra clínica de Miami', lead: 'Estos estudios se realizan en nuestra clínica. Llámenos para preguntar, aunque no sepa si cumple los requisitos.',
     recruiting: 'Inscripción abierta', soon: 'Aún no ha abierto', age: 'Edad', from: 'o más', phase: 'Fase', details: 'Vea quién puede participar',
     none: 'Pregúntenos por los estudios actuales', noneText: 'Llámenos y le diremos cuáles están abiertos o por abrir.',
-    source: 'El estado de los estudios proviene de ClinicalTrials.gov.',
+    source: 'Los estudios registrados también figuran en ClinicalTrials.gov.',
     purpose: 'De qué trata el estudio', who: 'Quién podría participar', whoNote: 'Este es un resumen breve. El estudio tiene más requisitos y solo el médico del estudio puede confirmar si usted los cumple.',
     where: 'Dónde', sponsor: 'Patrocinador', registry: 'Registro completo en ClinicalTrials.gov (en inglés)', number: 'Número del estudio', ask: 'Preguntar por este estudio', askSoon: 'Preguntar cuándo abre', status: 'Estado',
     help: 'Puede llamarnos o escribirnos. Por favor, no envíe datos médicos por WhatsApp ni por correo.', back: 'Todos los estudios',
-    message: 'Hola, quisiera información sobre el estudio',
+    message: 'Hola, quisiera información sobre el estudio', expect: 'Qué puede esperar', voluntary: 'La participación es voluntaria.',
   },
   immigration: {
     h1: 'Examen médico de inmigración en Miami', lead: 'USCIS pide a la mayoría de los solicitantes de la residencia un examen médico hecho por un médico civil autorizado y registrado en el Formulario I-693. Hacemos el examen, pedimos los análisis y completamos el formulario.',

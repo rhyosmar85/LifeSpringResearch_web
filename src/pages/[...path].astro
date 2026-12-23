@@ -16,9 +16,9 @@ import Privacy from '../views/Privacy.astro';
 export const getStaticPaths = () =>
   allRoutes().map((r) => ({ params: { path: r.paths[r.lang].replace(/^\/|\/$/g, '') || undefined }, props: r }));
 
-const { key, lang, paths, nct } = Astro.props as ReturnType<typeof allRoutes>[number];
+const { key, lang, paths, id } = Astro.props as ReturnType<typeof allRoutes>[number];
 const t = copy[lang as Lang];
-const study = openStudies.find((s) => s.nct === nct);
+const study = openStudies.find((s) => s.id === id);
 const clinic = { '@id': `${new URL(withBase('/'), Astro.site)}#clinic` };
 
 const meta = study
@@ -34,9 +34,9 @@ const crumbs = key === 'home' ? [] : [
 const schema: object[] = [];
 if (key === 'faq') schema.push({ '@type': 'FAQPage', mainEntity: t.faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) });
 if (key === 'immigration') schema.push({ '@type': 'Service', name: t.immigration.h1, serviceType: 'Immigration medical examination (Form I-693)', provider: clinic, areaServed: { '@type': 'City', name: 'Miami' }, availableChannel: { '@type': 'ServiceChannel', servicePhone: company.phone } });
-if (study) schema.push({ '@type': 'MedicalTrial', name: study[lang].name, alternateName: study.title, description: study[lang].purpose, identifier: study.nct, sameAs: `https://clinicaltrials.gov/study/${study.nct}`, status: study.recruiting ? 'https://schema.org/Recruiting' : 'https://schema.org/NotYetRecruiting', sponsor: { '@type': 'Organization', name: study.sponsor }, healthCondition: study.conditions.map((name) => ({ '@type': 'MedicalCondition', name })), studyLocation: clinic });
+if (study) schema.push({ '@type': 'MedicalTrial', name: study[lang].name, description: study[lang].purpose, ...(study.nct && { alternateName: study.title, identifier: study.nct, sameAs: `https://clinicaltrials.gov/study/${study.nct}` }), status: study.recruiting ? 'https://schema.org/Recruiting' : 'https://schema.org/NotYetRecruiting', ...(study.sponsor && { sponsor: { '@type': 'Organization', name: study.sponsor } }), healthCondition: study.conditions.map((name) => ({ '@type': 'MedicalCondition', name })), studyLocation: clinic });
 
-const message = study ? `${t.studies.message} ${study.nct}.` : key === 'immigration' ? t.contact.messages.exam : key === 'studies' ? t.contact.messages.study : undefined;
+const message = study ? `${t.studies.message} ${study.nct ?? study[lang].name}.` : key === 'immigration' ? t.contact.messages.exam : key === 'studies' ? t.contact.messages.study : undefined;
 ---
 <Base lang={lang} title={meta.title} description={meta.description} paths={paths} schema={schema} crumbs={crumbs} current={study ? 'studies' : key} message={message}>
   {key === 'home' && <Home lang={lang} />}
