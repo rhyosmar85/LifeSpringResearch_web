@@ -34,8 +34,8 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          # Set the repository variable SITE_STAGE to "production" only after content is approved.
-          SITE_STAGE: ${{ vars.SITE_STAGE || 'preview' }}
+          # Live by default. Set the repository variable SITE_STAGE to "preview" to hide the site from search.
+          SITE_STAGE: ${{ vars.SITE_STAGE || 'production' }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

@@ -1,6 +1,6 @@
 {
   "NCT07861100": {
-    "reviewed": false,
+    "reviewed": true,
     "enrolling": true,
     "slug": "heart-disease-weight",
     "slugEs": "enfermedad-cardiaca-peso",
@@ -42,7 +42,7 @@
     }
   },
   "NCT07797335": {
-    "reviewed": false,
+    "reviewed": true,
     "enrolling": true,
     "slug": "type-2-diabetes-heart-risk",
     "slugEs": "diabetes-tipo-2-riesgo-cardiaco",
@@ -86,7 +86,7 @@
     }
   },
   "asthma": {
-    "reviewed": false,
+    "reviewed": true,
     "enrolling": true,
     "slug": "uncontrolled-asthma",
     "slugEs": "asma-no-controlada",

@@ -50,7 +50,6 @@ the entry by hand if you close enrollment first.
 - [ ] Confirm phone numbers, hours, team names and titles, and the FAQ answers
 - [ ] Native Spanish review
 - [ ] Confirm each person agrees to their photo being in the new site and repository
-- [ ] Set the repository variable `SITE_STAGE=production`
 - [ ] Switch DNS without changing the email (MX) records, then submit the sitemap in Search Console
 
 GitHub disables scheduled workflows in a public repository after 60 days without activity.
