@@ -23,19 +23,19 @@
       "seoDescription": "A Miami study for adults 45+ with a history of heart attack, stroke or artery disease and a BMI of 27 or higher. See who may qualify."
     },
     "es": {
-      "name": "Enfermedad cardíaca y control de peso",
-      "question": "¿Ha tenido un infarto, un derrame cerebral o enfermedad arterial periférica?",
-      "purpose": "Estamos realizando un estudio de investigación clínica de un medicamento en investigación en adultos con enfermedad cardiovascular que tienen sobrepeso u obesidad.",
+      "name": "Estudio de investigación clínica sobre enfermedad cardíaca y control de peso",
+      "question": "¿Tiene antecedentes de infarto, derrame cerebral o enfermedad arterial periférica?",
+      "purpose": "Life Spring Research Foundation está realizando un estudio de investigación clínica que evalúa un medicamento en investigación en adultos con enfermedad cardiovascular que tienen sobrepeso o viven con obesidad.",
       "who": [
-        "45 años o más",
-        "Índice de masa corporal (IMC) de 27 o más",
-        "Antecedentes de infarto, derrame cerebral o enfermedad arterial periférica con síntomas",
-        "Con o sin diabetes tipo 2"
+        "Tiene 45 años o más.",
+        "Tiene un índice de masa corporal (IMC) de 27 o más.",
+        "Tiene antecedentes de infarto, derrame cerebral o enfermedad arterial periférica sintomática.",
+        "Tiene o no tiene diabetes tipo 2."
       ],
       "expect": [
-        "Evaluaciones médicas relacionadas con el estudio",
-        "Inyecciones una vez por semana del medicamento en investigación o de un placebo",
-        "Seguimiento regular de su salud por nuestro equipo de investigación"
+        "Evaluaciones médicas relacionadas con el estudio.",
+        "Inyecciones una vez por semana del medicamento en investigación o de un placebo.",
+        "Control regular de su salud por nuestro equipo de investigación clínica."
       ],
       "seoTitle": "Estudio de corazón y peso en Miami | LifeSpring Research",
       "seoDescription": "Estudio en Miami para mayores de 45 años con antecedentes de infarto o derrame y un IMC de 27 o más. Vea si puede participar."
@@ -66,20 +66,20 @@
       "seoDescription": "A Miami study for adults 45+ with type 2 diabetes and heart or chronic kidney disease. See who may qualify and how to ask."
     },
     "es": {
-      "name": "Diabetes tipo 2 y salud cardiovascular",
-      "question": "¿Vive con diabetes tipo 2 y tiene antecedentes de enfermedad del corazón o enfermedad renal crónica?",
-      "purpose": "Estamos realizando un estudio de investigación clínica de un medicamento en investigación comparado con insulina en adultos con diabetes tipo 2 y mayor riesgo cardiovascular.",
+      "name": "Estudio de investigación clínica sobre diabetes tipo 2 y salud cardiovascular",
+      "question": "¿Vive con diabetes tipo 2 y tiene antecedentes de enfermedad cardíaca o enfermedad renal crónica?",
+      "purpose": "Life Spring Research Foundation, LLC está realizando un estudio de investigación clínica que evalúa un medicamento en investigación en comparación con insulina en adultos con diabetes tipo 2 y mayor riesgo cardiovascular.",
       "who": [
-        "45 años o más",
-        "Diagnóstico de diabetes tipo 2 desde hace al menos 6 meses",
-        "Índice de masa corporal (IMC) de 25 o más",
-        "Tomar actualmente medicamentos orales para la diabetes",
-        "Antecedentes de infarto, enfermedad de las arterias coronarias, derrame cerebral, enfermedad arterial periférica o enfermedad renal crónica"
+        "Tiene 45 años o más.",
+        "Ha tenido un diagnóstico de diabetes tipo 2 desde hace al menos 6 meses.",
+        "Tiene un índice de masa corporal (IMC) de 25 o más.",
+        "Actualmente toma medicamentos orales para la diabetes.",
+        "Tiene antecedentes de infarto, enfermedad de las arterias coronarias, derrame cerebral, enfermedad arterial periférica o enfermedad renal crónica."
       ],
       "expect": [
-        "Evaluaciones médicas relacionadas con el estudio",
-        "Medicamento del estudio administrado por inyección",
-        "Control regular del azúcar en la sangre y de su salud por nuestro equipo de investigación"
+        "Evaluaciones médicas relacionadas con el estudio.",
+        "Medicamento del estudio administrado por inyección.",
+        "Control regular del azúcar en la sangre y de su salud por nuestro equipo de investigación clínica."
       ],
       "seoTitle": "Estudio de diabetes tipo 2 en Miami | LifeSpring Research",
       "seoDescription": "Estudio en Miami para mayores de 45 años con diabetes tipo 2 y enfermedad del corazón o renal. Vea si puede participar."
@@ -116,22 +116,22 @@
       "seoDescription": "Still having asthma symptoms with your inhalers? A Miami study for ages 12 to 80 with uncontrolled asthma. See who may qualify."
     },
     "es": {
-      "name": "Asma no controlada",
+      "name": "Estudio de investigación clínica sobre asma no controlada",
       "question": "¿Sigue teniendo síntomas de asma a pesar de usar los inhaladores que le recetaron?",
-      "purpose": "Estamos realizando un estudio de investigación clínica de un medicamento en investigación en personas con asma no controlada.",
+      "purpose": "Life Spring Research Foundation está realizando un estudio de investigación clínica que evalúa un medicamento en investigación en personas con asma no controlada.",
       "who": [
-        "Tener entre 12 y 80 años",
-        "Diagnóstico de asma desde hace al menos 12 meses",
-        "Usar actualmente un inhalador diario con corticosteroide y otro medicamento de control del asma",
-        "Al menos dos crisis de asma importantes en los últimos 12 meses"
+        "Tiene entre 12 y 80 años.",
+        "Ha tenido un diagnóstico de asma desde hace al menos 12 meses.",
+        "Actualmente usa un inhalador diario con corticosteroide y un medicamento adicional para controlar el asma.",
+        "Ha tenido al menos dos crisis de asma importantes en los últimos 12 meses."
       ],
       "expect": [
-        "Evaluaciones médicas relacionadas con el estudio",
-        "Pruebas de función pulmonar",
-        "Tratamiento del estudio",
-        "Control regular del asma y de su salud por nuestro equipo de investigación"
+        "Evaluaciones médicas relacionadas con el estudio.",
+        "Pruebas de función pulmonar.",
+        "Tratamiento del estudio.",
+        "Control regular del asma y de su salud por nuestro equipo de investigación clínica."
       ],
-      "consent": "Para los menores se requiere el consentimiento de un padre o tutor legal y el asentimiento del participante.",
+      "consent": "Para los menores se requieren el consentimiento de un padre, madre o tutor legal y el asentimiento del participante.",
       "seoTitle": "Estudio de asma en Miami | LifeSpring Research",
       "seoDescription": "¿Aún tiene síntomas de asma con sus inhaladores? Estudio en Miami para personas de 12 a 80 años. Vea si puede participar."
     }
